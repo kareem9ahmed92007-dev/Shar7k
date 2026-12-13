@@ -1,0 +1,59 @@
+﻿# Knowunity Study Whiteboard
+
+A student-focused interactive study canvas with instant templates, study tools, and an AI study companion.
+
+## Features
+- Infinite Pan & Zoom Canvas
+- Pen & Study Highlighter with Bezier curve smoothing
+- Pastel Sticky Notes & Rich Text Box
+- Cornell Notes & Mind Map Study Templates
+- Smart AI Assistant for summaries and practice quizzes
+- PNG and Workspace JSON Export
+
+## Running Locally
+```bash
+npm install
+npm run dev[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$projectPath = "$env:USERPROFILE\Desktop\knowunity-board"
+
+Write-Host "==========================================================" -ForegroundColor Cyan
+Write-Host "   جاري إنشاء مشروع Knowunity Whiteboard الكامل لـ GitHub...   " -ForegroundColor Yellow
+Write-Host "==========================================================" -ForegroundColor Cyan
+
+# إنشاء المجلدات
+$dirs = @(
+    "$projectPath\src\components",
+    "$projectPath\src\store",
+    "$projectPath\src\types",
+    "$projectPath\src\styles"
+)
+foreach ($d in $dirs) {
+    if (-not (Test-Path $d)) { New-Item -ItemType Directory -Path $d -Force | Out-Null }
+}
+
+# 1. package.json
+@'
+{
+  "name": "knowunity-board",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.378.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^4.5.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.10"
+  }
+}
